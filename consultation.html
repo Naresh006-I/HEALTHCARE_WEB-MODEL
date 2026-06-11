@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Consult Doctor - LIFE LINE</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-heart-pulse"></i> LIFE LINE</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="reports.html">Reports</a></li>
+      <li><a href="reminders.html">Reminders</a></li>
+      <li><a href="consultation.html" class="active">Consult Doctor</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="logout()">Logout</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h1>Online Doctor Consultation</h1>
+      <p>Connect with certified doctors via video call, anytime from anywhere.</p>
+    </div>
+
+    <!-- SEARCH DOCTORS -->
+    <div class="filter-bar">
+      <input type="text" id="searchDoctors" placeholder="Search by name or specialty..." oninput="filterDoctors()"/>
+      <select id="filterSpecialty" onchange="filterDoctors()">
+        <option value="">All Specialties</option>
+        <option>Cardiologist</option>
+        <option>Neurologist</option>
+        <option>General Physician</option>
+        <option>Dermatologist</option>
+        <option>Orthopedic</option>
+        <option>Pediatrician</option>
+        <option>Psychiatrist</option>
+      </select>
+    </div>
+
+    <!-- DOCTORS GRID -->
+    <div class="doctors-grid full" id="doctorsList"></div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('bookingModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h2>Book Consultation</h2>
+      <div id="bookingDoctorInfo" class="booking-doctor-info"></div>
+      <form onsubmit="confirmBooking(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="bookingName" placeholder="Full name" required/>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="bookingDate" required/>
+        </div>
+        <div class="form-group">
+          <label>Time Slot</label>
+          <select id="bookingTime" required>
+            <option value="">Select a slot</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reason for Consultation</label>
+          <textarea id="bookingReason" placeholder="Briefly describe your symptoms or concern..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Consultation Type</label>
+          <div class="radio-group">
+            <label><input type="radio" name="consultType" value="video" checked/> <i class="fa-solid fa-video"></i> Video Call</label>
+            <label><input type="radio" name="consultType" value="chat"/> <i class="fa-solid fa-message"></i> Chat</label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary full"><i class="fa-solid fa-calendar-check"></i> Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIDEO CALL MODAL -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal wide video-modal">
+      <button class="modal-close" onclick="endCall()"><i class="fa-solid fa-xmark"></i></button>
+      <h2><i class="fa-solid fa-video"></i> Video Consultation</h2>
+      <div class="video-area">
+        <div class="video-box main">
+          <i class="fa-solid fa-user-doctor"></i>
+          <span id="callDoctorName">Dr. Riswana</span>
+          <div class="call-status" id="callStatus">Connecting...</div>
+        </div>
+        <div class="video-box self">
+          <i class="fa-solid fa-user"></i>
+          <span>You</span>
+        </div>
+      </div>
+      <div class="call-controls">
+        <button class="ctrl-btn" id="micBtn" onclick="toggleMic()"><i class="fa-solid fa-microphone"></i></button>
+        <button class="ctrl-btn red" onclick="endCall()"><i class="fa-solid fa-phone-slash"></i></button>
+        <button class="ctrl-btn" id="camBtn" onclick="toggleCam()"><i class="fa-solid fa-video"></i></button>
+        <button class="ctrl-btn" onclick="toggleChat()"><i class="fa-solid fa-message"></i></button>
+      </div>
+      <div class="call-chat" id="callChat" style="display:none">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type a message..."/>
+          <button onclick="sendChatMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal center-content">
+      <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h2>Booking Confirmed!</h2>
+      <p id="confirmDetails"></p>
+      <button class="btn-primary" onclick="closeModal('confirmModal')">Done</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>© 2026 LIFE LINE. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderDoctors();
+    const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:.1});
+    document.querySelectorAll('.doctor-card').forEach(el => { el.classList.add('fade-in'); obs.observe(el); });
+  </script>
+</body>
+</html>

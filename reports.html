@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Reports - LIFE LINE</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-heart-pulse"></i> LIFE LINE</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="reports.html" class="active">Reports</a></li>
+      <li><a href="reminders.html">Reminders</a></li>
+      <li><a href="consultation.html">Consult Doctor</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="logout()">Logout</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h1>Medical Reports</h1>
+      <p>Upload, view, and manage all your medical documents securely.</p>
+    </div>
+
+    <!-- UPLOAD SECTION -->
+    <div class="upload-section">
+      <div class="upload-box" id="uploadBox" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondrop="dropFile(event)">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <h3>Upload Medical Report</h3>
+        <p>Drag & drop files here or click to browse</p>
+        <span class="file-types">Supports: PDF, JPG, PNG, DOCX (Max 10MB)</span>
+        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.docx" multiple hidden onchange="handleFileUpload(event)"/>
+      </div>
+
+      <div class="upload-form">
+        <h3>Report Details</h3>
+        <div class="form-group">
+          <label>Report Name</label>
+          <input type="text" id="reportName" placeholder="e.g. Blood Test Results"/>
+        </div>
+        <div class="form-group">
+          <label>Report Type</label>
+          <select id="reportType">
+            <option value="">Select type</option>
+            <option>Blood Test</option>
+            <option>X-Ray</option>
+            <option>MRI Scan</option>
+            <option>CT Scan</option>
+            <option>Prescription</option>
+            <option>Discharge Summary</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="reportDate"/>
+        </div>
+        <div class="form-group">
+          <label>Doctor / Hospital</label>
+          <input type="text" id="reportDoctor" placeholder="e.g. Dr. Smith / City Hospital"/>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea id="reportNotes" placeholder="Any additional notes..."></textarea>
+        </div>
+        <button class="btn-primary full" onclick="saveReport()"><i class="fa-solid fa-save"></i> Save Report</button>
+      </div>
+    </div>
+
+    <!-- FILTER & SEARCH -->
+    <div class="filter-bar">
+      <input type="text" id="searchReports" placeholder="Search reports..." oninput="filterReports()"/>
+      <select id="filterType" onchange="filterReports()">
+        <option value="">All Types</option>
+        <option>Blood Test</option>
+        <option>X-Ray</option>
+        <option>MRI Scan</option>
+        <option>CT Scan</option>
+        <option>Prescription</option>
+        <option>Discharge Summary</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <!-- REPORTS LIST -->
+    <div class="reports-grid" id="reportsList">
+      <p class="empty-msg center">No reports yet. Upload your first report above.</p>
+    </div>
+  </div>
+
+  <!-- VIEW REPORT MODAL -->
+  <div class="modal-overlay" id="viewReportModal">
+    <div class="modal wide">
+      <button class="modal-close" onclick="closeModal('viewReportModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="viewReportTitle">Report Details</h2>
+      <div id="viewReportContent" class="report-detail"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>© 2026 LIFE LINE. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderReports();
+    const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:.1});
+    document.querySelectorAll('.report-card').forEach(el => { el.classList.add('fade-in'); obs.observe(el); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - LIFE LINE</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-heart-pulse"></i> LIFE LINE</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="reports.html">Reports</a></li>
+      <li><a href="reminders.html">Reminders</a></li>
+      <li><a href="consultation.html">Consult Doctor</a></li>
+      <li><a href="nearby.html">Nearby</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="user-greeting">Hello, <strong id="userName">Patient</strong></span>
+      <button class="btn-outline" onclick="logout()">Logout</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h1>Your Health Dashboard</h1>
+      <p>Overview of your health activity and upcoming events.</p>
+      <div class="cid-badge-row">
+        <span class="cid-badge"><i class="fa-solid fa-id-card"></i> Customer ID: <strong id="dashCustomerId">—</strong></span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon"><i class="fa-solid fa-file-medical"></i></div>
+        <div class="stat-info">
+          <h3 id="reportCount">0</h3>
+          <p>Medical Reports</p>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon"><i class="fa-solid fa-bell"></i></div>
+        <div class="stat-info">
+          <h3 id="reminderCount">0</h3>
+          <p>Active Reminders</p>
+        </div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="stat-info">
+          <h3 id="appointmentCount">0</h3>
+          <p>Appointments</p>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon"><i class="fa-solid fa-video"></i></div>
+        <div class="stat-info">
+          <h3 id="consultCount">0</h3>
+          <p>Consultations</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- UPCOMING REMINDERS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fa-solid fa-clock"></i> Upcoming Reminders</h3>
+          <a href="reminders.html" class="link">View All</a>
+        </div>
+        <div id="dashReminders" class="dash-list">
+          <p class="empty-msg">No reminders set. <a href="reminders.html">Add one</a></p>
+        </div>
+      </div>
+
+      <!-- RECENT REPORTS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fa-solid fa-folder-open"></i> Recent Reports</h3>
+          <a href="reports.html" class="link">View All</a>
+        </div>
+        <div id="dashReports" class="dash-list">
+          <p class="empty-msg">No reports uploaded. <a href="reports.html">Upload one</a></p>
+        </div>
+      </div>
+
+      <!-- HEALTH TIPS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fa-solid fa-lightbulb"></i> Daily Health Tips</h3>
+        </div>
+        <div class="tips-list" id="healthTips"></div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+        </div>
+        <div class="quick-actions">
+          <a href="reports.html" class="quick-btn blue"><i class="fa-solid fa-upload"></i> Upload Report</a>
+          <a href="reminders.html" class="quick-btn green"><i class="fa-solid fa-plus"></i> Add Reminder</a>
+          <a href="consultation.html" class="quick-btn purple"><i class="fa-solid fa-video"></i> Book Consultation</a>
+          <a href="reminders.html" class="quick-btn orange"><i class="fa-solid fa-calendar-plus"></i> Schedule Appointment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>© 2026 LIFE LINE. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    loadDashboard();
+    const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:.1});
+    document.querySelectorAll('.stat-card,.dash-card').forEach(el => { el.classList.add('fade-in'); obs.observe(el); });
+  </script>
+</body>
+</html>

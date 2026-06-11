@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nearby Care - LIFE LINE</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-heart-pulse"></i> LIFE LINE</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="reports.html">Reports</a></li>
+      <li><a href="reminders.html">Reminders</a></li>
+      <li><a href="consultation.html">Consult Doctor</a></li>
+      <li><a href="nearby.html" class="active">Nearby</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="logout()">Logout</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h1><i class="fa-solid fa-map-location-dot" style="color:var(--primary)"></i> Nearby Pharmacy &amp; Hospital</h1>
+      <p>Find the closest healthcare facilities using your live GPS location.</p>
+    </div>
+
+    <!-- SEARCH CONTROLS -->
+    <div class="nearby-controls">
+      <button class="nearby-btn pharmacy-btn" id="btnPharmacy" onclick="findNearby('pharmacy')">
+        <div class="nearby-btn-icon"><i class="fa-solid fa-pills"></i></div>
+        <div>
+          <strong>Find Pharmacy</strong>
+          <small>Nearest medicine stores</small>
+        </div>
+      </button>
+      <button class="nearby-btn hospital-btn" id="btnHospital" onclick="findNearby('hospital')">
+        <div class="nearby-btn-icon"><i class="fa-solid fa-hospital"></i></div>
+        <div>
+          <strong>Find Hospital</strong>
+          <small>Nearest hospitals &amp; clinics</small>
+        </div>
+      </button>
+      <button class="nearby-btn clinic-btn" id="btnClinic" onclick="findNearby('clinic')">
+        <div class="nearby-btn-icon"><i class="fa-solid fa-stethoscope"></i></div>
+        <div>
+          <strong>Find Clinic</strong>
+          <small>Nearest medical clinics</small>
+        </div>
+      </button>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="location-status" id="locationStatus">
+      <i class="fa-solid fa-location-crosshairs"></i>
+      <span id="statusText">Click a button above to find nearby healthcare facilities</span>
+    </div>
+
+    <!-- MAP AREA -->
+    <div class="map-wrapper">
+      <div class="map-placeholder" id="mapPlaceholder">
+        <div class="map-placeholder-inner">
+          <div class="map-pulse"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Locate Nearby Care</h3>
+          <p>We'll use your GPS to find the closest pharmacies, hospitals, and clinics around you.</p>
+          <button class="btn-primary" onclick="findNearby('pharmacy')">
+            <i class="fa-solid fa-location-arrow"></i> Use My Location
+          </button>
+        </div>
+      </div>
+      <iframe
+        id="mapFrame"
+        class="map-frame hidden"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- NEARBY RESULTS LIST -->
+    <div id="nearbyResults" class="nearby-results hidden">
+      <h3 class="section-sub-title" id="resultsTitle"></h3>
+      <div class="nearby-list" id="nearbyList"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>© 2026 LIFE LINE. All rights reserved.</p></div>
+  </footer>
+
+  <div class="toast-container"></div>
+  <script src="js/app.js"></script>
+  <script src="js/nearby.js"></script>
+</body>
+</html>

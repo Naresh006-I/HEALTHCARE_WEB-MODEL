@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reminders - LIFE LINE</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-heart-pulse"></i> LIFE LINE</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="reports.html">Reports</a></li>
+      <li><a href="reminders.html" class="active">Reminders</a></li>
+      <li><a href="consultation.html">Consult Doctor</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="logout()">Logout</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h1>Reminders & Appointments</h1>
+      <p>Stay on top of your medications and doctor appointments.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('medicine', this)"><i class="fa-solid fa-pills"></i> Medication</button>
+      <button class="tab" onclick="switchTab('appointment', this)"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+    </div>
+
+    <!-- MEDICINE TAB -->
+    <div class="tab-content active" id="tab-medicine">
+      <div class="reminder-layout">
+        <div class="reminder-form-card">
+          <h3><i class="fa-solid fa-plus"></i> Add Medication Reminder</h3>
+          <div class="form-group">
+            <label>Medicine Name</label>
+            <input type="text" id="medName" placeholder="e.g. Metformin 500mg"/>
+          </div>
+          <div class="form-group">
+            <label>Dosage</label>
+            <input type="text" id="medDosage" placeholder="e.g. 1 tablet"/>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="medTime"/>
+          </div>
+          <div class="form-group">
+            <label>Frequency</label>
+            <select id="medFreq">
+              <option>Daily</option>
+              <option>Twice Daily</option>
+              <option>Weekly</option>
+              <option>As Needed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" id="medStart"/>
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="date" id="medEnd"/>
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <input type="text" id="medNotes" placeholder="e.g. Take after meals"/>
+          </div>
+          <button class="btn-primary full" onclick="addReminder('medicine')"><i class="fa-solid fa-bell"></i> Set Reminder</button>
+        </div>
+        <div class="reminder-list-card">
+          <h3>Your Medication Reminders</h3>
+          <div id="medicineList" class="reminder-items">
+            <p class="empty-msg">No medication reminders yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENT TAB -->
+    <div class="tab-content" id="tab-appointment">
+      <div class="reminder-layout">
+        <div class="reminder-form-card">
+          <h3><i class="fa-solid fa-plus"></i> Add Appointment</h3>
+          <div class="form-group">
+            <label>Doctor Name</label>
+            <input type="text" id="apptDoctor" placeholder="e.g. Dr. Sarah Johnson"/>
+          </div>
+          <div class="form-group">
+            <label>Specialty</label>
+            <input type="text" id="apptSpecialty" placeholder="e.g. Cardiologist"/>
+          </div>
+          <div class="form-group">
+            <label>Hospital / Clinic</label>
+            <input type="text" id="apptHospital" placeholder="e.g. City Medical Center"/>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="apptDate"/>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="apptTime"/>
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <input type="text" id="apptNotes" placeholder="e.g. Bring previous reports"/>
+          </div>
+          <button class="btn-primary full" onclick="addReminder('appointment')"><i class="fa-solid fa-calendar-plus"></i> Add Appointment</button>
+        </div>
+        <div class="reminder-list-card">
+          <h3>Your Appointments</h3>
+          <div id="appointmentList" class="reminder-items">
+            <p class="empty-msg">No appointments scheduled yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>© 2026 LIFE LINE. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderReminders();
+    const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:.1});
+    document.querySelectorAll('.reminder-form-card,.reminder-list-card').forEach(el => { el.classList.add('fade-in'); obs.observe(el); });
+  </script>
+</body>
+</html>
